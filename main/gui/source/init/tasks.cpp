@@ -51,8 +51,10 @@ namespace hex::init {
         bool result = true;
 
         // Try to create all default directories
+        // Iterate all() and not write(), since write() only ever returns folders that already
+        // exist - the folders that still need creating would be filtered out before we get here
         for (auto path : paths::All) {
-            for (auto &folder : path->write()) {
+            for (auto &folder : path->all()) {
                 try {
                     if (isSubPathWritable(folder.parent_path())) {
                         if (wolv::io::fs::exists(folder) || wolv::io::fs::createDirectories(folder))
